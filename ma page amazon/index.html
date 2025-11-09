@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mis Recomendaciones</title>
+  <meta name="description" content="Recomendaciones de productos. Enlaces de afiliado Amazon." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Mis Productos Recomendados</h1>
+      <p class="subtitle">Encuentra aquí lo que uso y recomiendo. (Enlaces de afiliado Amazon)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Aviso obligatorio de afiliado -->
+    <section class="disclosure">
+      <strong>Divulgación:</strong> Algunas de las enlaces en esta web son enlaces de afiliados. Si compras a través de ellos, puedo recibir una pequeña comisión sin coste adicional para ti.
+    </section>
+
+    <!-- Lista de productos: pega tus enlaces de Amazon dentro del atributo href -->
+    <section id="products" class="card-grid">
+      <!-- Ejemplo 1 -->
+      <article class="card">
+        <img src="https://via.placeholder.com/300x200?text=Producto+1" alt="Producto 1">
+        <h2>Nombre del producto 1</h2>
+        <p>Descripción corta y por qué lo recomiendo.</p>
+        <!-- Pega tu URL de afiliado en href -->
+        <a class="btn" href="https://www.amazon.es/dp/XXXXXXXXX?tag=TU_TAG_AQUI" data-id="prod1">Comprar en Amazon</a>
+      </article>
+
+      <!-- Ejemplo 2 -->
+      <article class="card">
+        <img src="https://via.placeholder.com/300x200?text=Producto+2" alt="Producto 2">
+        <h2>Nombre del producto 2</h2>
+        <p>Otra descripción breve.</p>
+        <a class="btn" href="https://www.amazon.es/dp/YYYYYYYYY?tag=TU_TAG_AQUI" data-id="prod2">Comprar en Amazon</a>
+      </article>
+
+      <!-- Añade más tarjetas siguiendo el mismo patrón -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Tu Nombre. <a href="#" id="contact">Contacto</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // poner el año actual
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Manejar clics para abrir en nueva pestaña y contar clics en consola/localStorage
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        // contador simple local (opcional)
+        const id = btn.getAttribute('data-id') || 'link';
+        const key = 'clicks_' + id;
+        const count = Number(localStorage.getItem(key) || 0) + 1;
+        localStorage.setItem(key, count);
+        console.log('Clicks ' + id + ': ' + count);
+
+        // abrir en nueva pestaña (si el enlace no tenía target)
+        btn.setAttribute('target','_blank');
+        btn.setAttribute('rel','noopener noreferrer nofollow');
+        // Dejar que el clic continúe para abrir el enlace.
+      });
+    });
+  </script>
+</body>
+</html>
